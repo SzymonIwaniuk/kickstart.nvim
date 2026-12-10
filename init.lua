@@ -110,7 +110,7 @@ do
   vim.o.number = true
   -- You can also add relative line numbers, to help with jumping.
   --  Experiment for yourself to see if you like it!
-  -- vim.o.relativenumber = true
+  vim.o.relativenumber = true
 
   -- Enable mouse mode, can be useful for resizing splits for example!
   vim.o.mouse = 'a'
@@ -390,18 +390,45 @@ do
   -- change the command under that to load whatever the name of that colorscheme is.
   --
   -- If you want to see what colorschemes are already installed, you can use `:Telescope colorscheme`.
-  vim.pack.add { gh 'folke/tokyonight.nvim' }
-  ---@diagnostic disable-next-line: missing-fields
-  require('tokyonight').setup {
-    styles = {
-      comments = { italic = false }, -- Disable italics in comments
+  -- nvim colours
+  local p = require 'custom.palette'
+  vim.pack.add { { src = gh 'catppuccin/nvim', name = 'catppuccin' } }
+  require('catppuccin').setup {
+    flavour = 'mocha',
+    color_overrides = {
+      mocha = {
+        base = p.ground, mantle = p.ground, crust = p.ground,
+        text = p.text, subtext1 = p.text, subtext0 = p.text,
+        surface0 = p.gray, surface1 = p.gray, surface2 = p.dim,
+        overlay0 = p.dim, overlay1 = p.dim, overlay2 = p.dim,
+        blue = p.functions, sapphire = p.functions, sky = p.functions,
+        mauve = p.keywords, lavender = p.keywords, pink = p.keywords,
+        green = p.strings, teal = p.strings,
+        peach = p.numbers, yellow = p.numbers,
+        red = p.red, maroon = p.red,
+        rosewater = p.text, flamingo = p.text,
+      },
     },
+    styles = { comments = {} },
+    custom_highlights = function()
+      local mode = function(bg) return { fg = p.ground, bg = bg, bold = true } end
+      return {
+        ['@variable.parameter'] = { fg = p.text, italic = true },
+        MiniStatuslineModeNormal = mode(p.blue),
+        MiniStatuslineModeInsert = mode(p.red),
+        MiniStatuslineModeVisual = mode(p.keywords),
+        MiniStatuslineModeReplace = mode(p.numbers),
+        MiniStatuslineModeCommand = mode(p.strings),
+        MiniStatuslineModeOther = mode(p.functions),
+        MiniStatuslineDevinfo = { fg = p.text, bg = p.gray },
+        MiniStatuslineFileinfo = { fg = p.text, bg = p.gray },
+        MiniStatuslineFilename = { fg = p.text, bg = p.ground },
+        MiniStatuslineInactive = { fg = p.dim, bg = p.ground },
+        WinSeparator = { fg = p.dim },
+      }
+    end,
   }
-
-  -- Load the colorscheme here.
-  -- Like many other themes, this one has different styles, and you could load
-  -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
-  vim.cmd.colorscheme 'tokyonight-night'
+  vim.cmd.colorscheme 'catppuccin-mocha'
 
   -- Highlight todo, notes, etc in comments
   vim.pack.add { gh 'folke/todo-comments.nvim' }
@@ -1000,7 +1027,7 @@ do
   --  Uncomment any of the lines below to enable them (you will need to restart nvim).
   --
   -- require 'kickstart.plugins.debug'
-  -- require 'kickstart.plugins.indent_line'
+  require 'kickstart.plugins.indent_line'
   -- require 'kickstart.plugins.lint'
   -- require 'kickstart.plugins.autopairs'
   require 'kickstart.plugins.neo-tree'
