@@ -110,7 +110,7 @@ do
   vim.o.number = true
   -- You can also add relative line numbers, to help with jumping.
   --  Experiment for yourself to see if you like it!
-  vim.o.relativenumber = true
+  vim.o.relativenumber = false
 
   -- Enable mouse mode, can be useful for resizing splits for example!
   vim.o.mouse = 'a'
@@ -397,16 +397,32 @@ do
     flavour = 'mocha',
     color_overrides = {
       mocha = {
-        base = p.ground, mantle = p.ground, crust = p.ground,
-        text = p.text, subtext1 = p.text, subtext0 = p.text,
-        surface0 = p.gray, surface1 = p.gray, surface2 = p.dim,
-        overlay0 = p.dim, overlay1 = p.dim, overlay2 = p.dim,
-        blue = p.functions, sapphire = p.functions, sky = p.functions,
-        mauve = p.keywords, lavender = p.keywords, pink = p.keywords,
-        green = p.strings, teal = p.strings,
-        peach = p.numbers, yellow = p.numbers,
-        red = p.red, maroon = p.red,
-        rosewater = p.text, flamingo = p.text,
+        base = p.ground,
+        mantle = p.ground,
+        crust = p.ground,
+        text = p.text,
+        subtext1 = p.text,
+        subtext0 = p.text,
+        surface0 = p.gray,
+        surface1 = p.gray,
+        surface2 = p.dim,
+        overlay0 = p.dim,
+        overlay1 = p.dim,
+        overlay2 = p.dim,
+        blue = p.functions,
+        sapphire = p.functions,
+        sky = p.functions,
+        mauve = p.keywords,
+        lavender = p.keywords,
+        pink = p.keywords,
+        green = p.strings,
+        teal = p.strings,
+        peach = p.numbers,
+        yellow = p.numbers,
+        red = p.red,
+        maroon = p.red,
+        rosewater = p.text,
+        flamingo = p.text,
       },
     },
     styles = { comments = {} },
